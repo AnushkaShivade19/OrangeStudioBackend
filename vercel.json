@@ -5,26 +5,12 @@
       "src": "api/wsgi.py",
       "use": "@vercel/python",
       "config": { "maxLambdaSize": "15mb", "runtime": "python3.9" }
-    },
-    {
-      "src": "build.sh",
-      "use": "@vercel/static-build",
-      "config": { "distDir": "frontend/dist" }
     }
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
+      "src": "/(.*)",
       "dest": "api/wsgi.py"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "frontend/dist/$1",
-      "check": true
-    },
-    {
-      "src": "/(.*)",
-      "dest": "frontend/dist/index.html"
     }
   ]
 }
